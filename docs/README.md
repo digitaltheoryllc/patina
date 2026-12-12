@@ -9,7 +9,7 @@ Patina's AST is a plain owned Rust tree. It carries a vestigial `hecs` side tabl
 - Planned incremental compilation and incremental reflection
 - Required RVSDG intermediate representation using `hecs` entities and components; the IR is the only structure required to use `hecs`
 
-> The active plan is [comptime-reflection](./plans/comptime-reflection/index.md). Several claims in the developer and status docs are under review; see [findings](./plans/comptime-reflection/findings.md).
+> The active plans are [comptime-reflection](./plans/comptime-reflection/index.md) and [first-program](./plans/first-program/index.md), which is independent of it. Several claims in the developer and status docs are under review; see [findings](./plans/comptime-reflection/findings.md).
 
 ## Documentation Structure
 
@@ -34,10 +34,17 @@ Patina's AST is a plain owned Rust tree. It carries a vestigial `hecs` side tabl
   - [Step 1](./plans/comptime-reflection/step-1.md) - Design documents and review
   - [Step 2](./plans/comptime-reflection/step-2.md) - Implementation planning
   - Work on a step with the [`work-plan` skill](../.github/skills/work-plan/SKILL.md): `/work-plan comptime-reflection`
+- [**First Program**](./plans/first-program/index.md) - **Active**: the compiler pipeline and CPU and GPU backends, starting with a first program compiled through LLVM
+  - [Findings](./plans/first-program/findings.md) - Baseline probes and toolchain findings
+  - [Step 1](./plans/first-program/step-1.md) - Scope, ownership, and research
+  - [Step 2](./plans/first-program/step-2.md) - Designs and guided review
+  - [Step 3](./plans/first-program/step-3.md) - Implementation planning
+  - Work on a step with `/work-plan first-program`
 
 ### 🎨 Designs
 **Architectural Designs**
 - [Step 1](./plans/comptime-reflection/step-1.md) will create and review design documents in `docs/designs/`.
+- [First-program Step 2](./plans/first-program/step-2.md) will create and review designs for the compiler pipeline and backends. Step 1 of that plan decides which design documents the two plans share (D-22).
 
 ### 📝 [RFCs](./rfcs/)
 **Problem Statements**

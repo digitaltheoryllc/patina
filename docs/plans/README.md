@@ -15,6 +15,7 @@ The skill reads the plan, picks the next eligible step, and runs only that step.
 | Plan | Status | Summary |
 |---|---|---|
 | [comptime-reflection](./comptime-reflection/index.md) | **Active** | Redirect Patina toward compile-time (`comptime`) metaprogramming with static reflection, incremental compilation, and incremental reflection. Begins with design work and guided review. |
+| [first-program](./first-program/index.md) | **Active** | Design and build the compiler pipeline: staged compile-time evaluation, borrow checking and concurrency safety, incremental and parallel compilation, LLVM executables for x86_64 and aarch64, and DXIL and SPIR-V shader output, all in Rust. The first milestone compiles and runs one program. Independent of comptime-reflection, but satisfies its requirements. Begins with scope questions and research, then designs and guided review. |
 
 The superseded phase-separation plan has been removed. Its assessment and unfinished work remain in the [comptime-reflection carry-over table](./comptime-reflection/index.md#phase-separation-carry-over).
 

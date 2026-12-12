@@ -40,7 +40,7 @@ cargo fix
 
 ## When in Doubt
 
-When the desired behavior is unclear, default to Rust-like behavior. This applies to language semantics, syntax details, diagnostics, and compiler design. Explicit project decisions take precedence, such as the plan's constraints in `docs/plans/comptime-reflection/index.md` and approved designs in `docs/designs/`.
+When the desired behavior is unclear, default to Rust-like behavior. This applies to language semantics, syntax details, diagnostics, and compiler design. Explicit project decisions take precedence, such as the constraints in `docs/plans/comptime-reflection/index.md` and `docs/plans/first-program/index.md`, and approved designs in `docs/designs/`.
 
 ## Architecture Overview
 
@@ -54,7 +54,9 @@ Patina is a systems programming language with **planned phase-separated compilat
 
 ### Planned Architecture
 
-The active plan is `docs/plans/comptime-reflection/` and covers comptime metaprogramming, static reflection, and incremental compilation. The compiler IR must be a Regionalized Value State Dependence Graph (RVSDG), represented with `hecs` entities and components. The IR is the only structure required to use `hecs`; the AST is a plain owned tree (see below). The removed phase-separation plan's unfinished work is recorded in the active plan's carry-over table. Work on it one step at a time with the `work-plan` skill (`/work-plan comptime-reflection`). Known defects are tracked by ID in `docs/plans/comptime-reflection/findings.md`.
+Two plans are active. `docs/plans/comptime-reflection/` covers comptime metaprogramming, static reflection, and incremental compilation. The compiler IR must be a Regionalized Value State Dependence Graph (RVSDG), represented with `hecs` entities and components. The IR is the only structure required to use `hecs`; the AST is a plain owned tree (see below). The removed phase-separation plan's unfinished work is recorded in comptime-reflection's carry-over table. Work on it one step at a time with the `work-plan` skill (`/work-plan comptime-reflection`). Known defects are tracked by ID in `docs/plans/comptime-reflection/findings.md`.
+
+`docs/plans/first-program/` is independent of comptime-reflection and does not replace it, but its designs must satisfy comptime-reflection's goals and constraints, including the RVSDG requirement. It covers the whole compiler: staged compile-time evaluation with cycle detection, borrow checking and concurrency safety, incremental and parallel compilation, LLVM executables for x86_64 and aarch64, and DXIL and SPIR-V shader output with a shader library, all implemented in Rust. Its first milestone compiles and runs one program through LLVM. Work on it with `/work-plan first-program`; its own findings are in `docs/plans/first-program/findings.md`.
 
 ### Core Components
 
@@ -114,8 +116,8 @@ Tests are organized into:
 Comprehensive documentation is available in `docs/`:
 
 - **Developer Documentation** (`docs/developer/`) - Getting started, architecture, AST, and testing
-- **Plans** (`docs/plans/`) - The active comptime-reflection plan and shared plan conventions
-- **Designs** (`docs/designs/`) - Architectural designs, to be created by Step 1 of the active plan
+- **Plans** (`docs/plans/`) - The active comptime-reflection and first-program plans, and shared plan conventions
+- **Designs** (`docs/designs/`) - Architectural designs, to be created by each active plan's design step (Step 1 of comptime-reflection, Step 2 of first-program)
 - **RFCs** (`docs/rfcs/`) - Problem statements and improvement proposals
 - **Status** (`docs/status/`) - Current implementation progress
 
